@@ -1,0 +1,30 @@
+package pb.psti.tasklistapp
+
+import android.view.LayoutInflater
+import android.view.View
+import android.view.ViewGroup
+import android.widget.TextView
+import androidx.recyclerview.widget.RecyclerView
+
+class TaskAdapter(private val taskList: ArrayList<TaskModel>) : RecyclerView.Adapter<TaskAdapter.TaskViewHolder>() {
+
+    class TaskViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
+        val tvTitle: TextView = itemView.findViewById(R.id.tvTaskTitle)
+        val tvDesc: TextView = itemView.findViewById(R.id.tvTaskDesc)
+    }
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): TaskViewHolder {
+        val view = LayoutInflater.from(parent.context).inflate(R.layout.item_task, parent, false)
+        return TaskViewHolder(view)
+    }
+
+    override fun onBindViewHolder(holder: TaskViewHolder, position: Int) {
+        val currentTask = taskList[position]
+        holder.tvTitle.text = currentTask.title
+        holder.tvDesc.text = currentTask.description
+    }
+
+    override fun getItemCount(): Int {
+        return taskList.size
+    }
+}
